@@ -16,6 +16,26 @@ You need Windows and [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 If you move or rename the folder, double-click **Start SpotiLink** again. It repairs the shortcut in the folder. If you have a copy on your desktop, make a new one.
 
+### With commands
+
+If you have [Git](https://git-scm.com), open cmd and run:
+
+```bat
+git clone https://github.com/tiktakonly5-pixel/SpotiLink.git
+cd SpotiLink
+"Start SpotiLink.bat"
+```
+
+Or set it up yourself, without the start file:
+
+```bat
+git clone https://github.com/tiktakonly5-pixel/SpotiLink.git
+cd SpotiLink
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python main.py
+```
+
 ## Save a song
 
 1. Copy a link, for example from YouTube, TikTok, Instagram or SoundCloud.
