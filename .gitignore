@@ -1,0 +1,12 @@
+# your stuff
+/data/
+
+# made by the start file
+/.venv/
+/*.lnk
+
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.ruff_cache/

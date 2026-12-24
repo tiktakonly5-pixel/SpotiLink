@@ -1,0 +1,19 @@
+# app
+PySide6_Essentials>=6.10
+PySide6_Addons>=6.10
+numpy>=2.0
+
+# downloads
+yt-dlp[default,curl-cffi]>=2026.12.6
+deno>=2.3
+imageio-ffmpeg>=0.6
+mutagen>=1.47
+
+# media keys
+winrt-runtime>=3.2; sys_platform == "win32"
+winrt-Windows.Foundation>=3.2; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=3.2; sys_platform == "win32"
+winrt-Windows.Media>=3.2; sys_platform == "win32"
+winrt-Windows.Media.Playback>=3.2; sys_platform == "win32"
+winrt-Windows.Storage>=3.2; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=3.2; sys_platform == "win32"
