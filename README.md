@@ -8,6 +8,10 @@ A Spotify-style music player for Windows that works with links, no account neede
 
 ## Start
 
+**The easy way:** get the ZIP from [Releases](https://github.com/tiktakonly5-pixel/SpotiLink/releases), unpack it and open **SpotiLink.exe**. Keep the whole folder together. Windows may warn you because the app isn't signed. Click **More info**, then **Run anyway**.
+
+### With Python
+
 You need Windows and [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 1. On GitHub, click **Code**, then **Download ZIP**, and unpack it.
@@ -73,9 +77,18 @@ Right-click a song to edit its name and cover, find its file or delete it. Delet
 
 ## What's in this folder
 
-- **data** holds your library, playlists, covers and settings. For a backup, copy it together with your music folder.
+- **data** holds your library, playlists, covers and settings. For a backup, copy it together with your music folder. With the .exe, it's in `%LOCALAPPDATA%\SpotiLink` instead.
 - **data\spotilink.log** has the details when something goes wrong.
 - **.venv** holds the parts SpotiLink downloaded for itself. If you delete it, **Start SpotiLink** gets them again.
+
+## Build the .exe
+
+```bat
+.venv\Scripts\python -m pip install pyinstaller
+.venv\Scripts\python -m PyInstaller SpotiLink.spec
+```
+
+It ends up in `dist\SpotiLink`.
 
 ## Please note
 
@@ -85,4 +98,4 @@ SpotiLink is not connected to Spotify or any of the sites it works with. Their n
 
 ## License
 
-The code is under the [MIT license](LICENSE). The icons are from [Lucide](https://lucide.dev) ([license](assets/icons/LICENSE.txt)), the font is [Manrope](https://github.com/sharanda/manrope) ([license](assets/fonts/OFL.txt)), and downloads are done by [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+The code is under the [MIT license](LICENSE). The icons are from [Lucide](https://lucide.dev) ([license](assets/icons/LICENSE.txt)), the font is [Manrope](https://github.com/sharanda/manrope) ([license](assets/fonts/OFL.txt)), and downloads are done by [yt-dlp](https://github.com/yt-dlp/yt-dlp). [What's inside the .exe](THIRD-PARTY.md)

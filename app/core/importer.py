@@ -3,7 +3,6 @@
 import json
 import logging
 import shutil
-import sys
 import uuid
 from pathlib import Path
 
@@ -189,18 +188,12 @@ class Importer(QObject):
 
     def _spawn(self) -> QProcess:
         process = QProcess(self)
-        python = Path(sys.executable)
-        # pythonw has no real stdin/stdout
-        if python.name.lower() == "pythonw.exe":
-            python = python.with_name("python.exe")
         environment = QProcessEnvironment.systemEnvironment()
         environment.insert("PYTHONUNBUFFERED", "1")
         environment.insert("PYTHONDONTWRITEBYTECODE", "0")
         process.setProcessEnvironment(environment)
         process.setWorkingDirectory(str(paths.ROOT))
-        process.setProgram(str(python))
-        process.setArguments(["-X", "utf8", "-m", "app.core.worker"])
-        process.start()
+        process.start(*paths.helper("app.core.worker"))
         return process
 
     def _start(self, task: LinkTask) -> None:
