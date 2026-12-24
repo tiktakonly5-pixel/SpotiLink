@@ -16,6 +16,7 @@ FLOATING = QColor("#262626")
 INK = QColor("#ffffff")
 SOFT = QColor("#b3b3b3")
 FAINT = QColor("#7c7c7c")
+YELLOW = QColor("#ffd43b")
 DANGER = QColor("#ff6b6b")
 
 ACCENTS = (

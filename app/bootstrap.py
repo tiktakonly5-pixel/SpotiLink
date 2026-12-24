@@ -90,6 +90,7 @@ def run() -> int:
     window.show()
     signal.signal(signal.SIGINT, lambda *_: window.quit())  # Ctrl+C in a terminal
     QTimer.singleShot(1200, window.hub.importer.warm_up)
+    QTimer.singleShot(1500, window.release.check)
     code = app.exec()
     window.hub.library.close()
     return code

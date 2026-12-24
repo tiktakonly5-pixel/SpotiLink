@@ -16,15 +16,15 @@ from .paths import DATA
 FOLDER = DATA / "downloader"
 
 
-def _number(version: str) -> tuple[int, ...]:
+def number(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in re.findall(r"\d+", version))
 
 
 def _newest() -> Path | None:
     """The downloaded copy, if it's newer than the built-in one."""
     found = [folder for folder in FOLDER.glob("*") if folder.name[:1].isdigit() and folder.is_dir()]
-    best = max(found, key=lambda folder: _number(folder.name), default=None)
-    return best if best and _number(best.name) > _number(importlib.metadata.version("yt-dlp")) else None
+    best = max(found, key=lambda folder: number(folder.name), default=None)
+    return best if best and number(best.name) > number(importlib.metadata.version("yt-dlp")) else None
 
 
 def version() -> str:
@@ -54,7 +54,7 @@ def _unpack(info: dict, folder: Path) -> None:
 def download() -> None:
     info = json.loads(_get("https://pypi.org/pypi/yt-dlp/json"))
     newest = info["info"]["version"]
-    if _number(newest) <= _number(version()):
+    if number(newest) <= number(version()):
         return
     folder = FOLDER / "new"
     shutil.rmtree(folder, ignore_errors=True)
@@ -66,6 +66,6 @@ def download() -> None:
             _unpack(json.loads(_get(f"https://pypi.org/pypi/yt-dlp-ejs/{match[1]}/json")), folder)
             break
     old = [path for path in FOLDER.iterdir() if path != folder]
-    folder.rename(FOLDER / ".".join(f"{part:02}" for part in _number(newest)))
+    folder.rename(FOLDER / ".".join(f"{part:02}" for part in number(newest)))
     for path in old:
         shutil.rmtree(path, ignore_errors=True)

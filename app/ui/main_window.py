@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QApplication, QMenu, QStackedWidget, QSystemTrayIc
 
 from ..core.links import OTHER, find_link, platform_for
 from ..core.mediakeys import MediaKeys
+from ..core.release import ReleaseCheck
 from . import theme as t
 from .dialogs.add import AddCard
 from .dialogs.edit import EditTrackCard, PlaylistCard
@@ -63,6 +64,8 @@ class MainWindow(FramelessWindow):
         self.setMinimumSize(960 + self.SHADOW * 2, 620 + self.SHADOW * 2)
 
         self.top = TopBar(hub, self, self.shell)
+        self.release = ReleaseCheck(self)
+        self.release.found.connect(self.top.show_update)
         self.side = Sidebar(hub, self.shell)
         self.center = Panel(self.shell)
         self.panel = SidePanel(hub, self.shell)

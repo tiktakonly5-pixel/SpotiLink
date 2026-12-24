@@ -1,8 +1,9 @@
-from PySide6.QtCore import QEasingCurve, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPalette, QPen
+from PySide6.QtCore import QEasingCurve, QPointF, QRectF, Qt, QUrl, Signal
+from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication, QPainter, QPalette, QPen
 from PySide6.QtWidgets import QLineEdit, QWidget
 
 from ..core.links import OTHER, find_link, platform_for
+from ..core.release import PAGE
 from . import theme as t
 from .hub import Hub
 from .icons import brand, icon
@@ -272,6 +273,9 @@ class TopBar(QWidget):
         self.home = IconButton("house", "Home", 22, 48, self, back=QColor("#1f1f1f"))
         self.box = LinkBox(self)
         self.downloads = DownloadsButton(hub, self)
+        self.update_button = PillButton("Update", "update", height=32, parent=self)
+        self.update_button.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(PAGE)))
+        self.update_button.hide()
         self.minimize = WindowButton("window-minimize", "Minimize", self)
         self.maximize = WindowButton("window-maximize", "Maximize", self)
         self.close_button = WindowButton("window-close", "Close", self, hot="#e81123", pressed="#a80d1a")
@@ -284,6 +288,11 @@ class TopBar(QWidget):
     def set_history(self, back: bool, forward: bool) -> None:
         self.back.setEnabled(back)
         self.forward.setEnabled(forward)
+
+    def show_update(self, version: str) -> None:
+        self.update_button.set_tip(f"Get SpotiLink {version}")
+        self.update_button.show()
+        self._arrange()
 
     def show_maximized(self, maximized: bool) -> None:
         self.maximize.set_icon("window-restore" if maximized else "window-maximize", "Restore" if maximized else "Maximize")
@@ -303,6 +312,11 @@ class TopBar(QWidget):
             button.setGeometry(x, 0, edge - x, self.HEIGHT)  # close goes up to the edge
             edge = x
         x -= 12
+        if not self.update_button.isHidden():
+            self.update_button.resize(self.update_button.sizeHint())
+            x -= self.update_button.width() - 2 * self.update_button.room
+            self.update_button.put(x, middle - 16)
+            x -= 12
         self.downloads.move(x - 40, middle - 20)
         right_edge = x - 52
 

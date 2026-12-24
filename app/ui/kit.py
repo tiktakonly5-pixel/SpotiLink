@@ -306,8 +306,8 @@ class PillButton(Clickable):
         elif self.kind == "light":
             t.fill_round(painter, box, radius, t.mix(QColor("#ededed"), t.INK, hover))
             ink = QColor("#000000")
-        elif self.kind == "danger":
-            t.fill_round(painter, box, radius, t.mix(t.DANGER, t.INK, hover * 0.14))
+        elif self.kind in ("danger", "update"):
+            t.fill_round(painter, box, radius, t.mix(t.YELLOW if self.kind == "update" else t.DANGER, t.INK, hover * 0.14))
             ink = QColor("#000000")
         elif self.kind == "outline":
             t.fill_round(painter, box, radius, t.faded(t.INK, 0.05 * hover), t.faded(t.INK, 0.28 + 0.42 * hover))
